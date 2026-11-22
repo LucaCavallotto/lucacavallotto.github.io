@@ -445,7 +445,7 @@
   top: -10px;
   left: 1.6rem;
   background: var(--bg);
-  color: #d4af37;
+  color: #806414;
   font-size: 0.72rem;
   font-weight: 700;
   padding: 0 0.4rem;
@@ -453,6 +453,12 @@
   text-transform: uppercase;
   z-index: 2;
   border-radius: 3px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .potd-badge {
+    color: #d4af37;
+  }
 }
 
 
