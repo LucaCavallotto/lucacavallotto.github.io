@@ -104,7 +104,12 @@ export default function ProjectFilters({
         </button>
       </div>
 
-      <div id={panelId} className={`filter-panel ${open ? 'is-open' : ''}`.trim()}>
+      <div
+        id={panelId}
+        className={`filter-panel ${open ? 'is-open' : ''}`.trim()}
+        inert={!open}
+        aria-hidden={!open}
+      >
         <div>
           <div className="filter-panel-inner">
             <div className="grid grid-filters">
