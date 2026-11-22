@@ -1,133 +1,216 @@
-# lucacavallotto.github.io
+# Luca Cavallotto — Portfolio
 
-My personal portfolio — a small, dependency-light React site listing my background, skills and projects.
+Personal portfolio presenting my background, technical skills, and personal,
+high school, and university software projects.
 
-**Live:** https://lucacavallotto.github.io
+**Website:** [lucacavallotto.github.io](https://lucacavallotto.github.io/)
 
----
+## Overview
 
-## About
+A static React single-page application built with Vite and published on GitHub
+Pages. Content comes from local JSON files bundled at build time. The site has
+no backend, runtime data fetching, analytics, CSS framework, or external icon CDN.
 
-A single-page app built with React 19 and Vite, deployed to GitHub Pages. Three
-production dependencies (`react`, `react-dom`, `react-router-dom`), no CSS
-framework, no icon font, no analytics, no runtime data fetching.
+The profile covers my MSc in Computer Engineering at Politecnico di Torino,
+specializing in Artificial Intelligence and Data Analytics, alongside my
+Computer Science background and interests in technology, motorsport, and running.
 
-The design goal was a site that loads instantly and stays readable in both light
-and dark mode, without the usual portfolio weight: no loading spinners, no layout
-shift, no JavaScript doing work the browser already does well.
+## Pages and features
 
-## Features
+- **Home:** introduction, animated profile phrases, social links, a project of
+  the day, and a featured-project carousel with pause, arrows, indicators, and
+  touch swipe. Daily project selection is deterministic and calculated when the
+  page mounts; featured projects exclude the project of the day.
+- **Skills:** technical skills, education, experience, languages, and interests.
+- **Projects:** text search; category, language, and year filters; alphabetical,
+  newest, oldest, and category sorting; and a visible result count.
+- **Project details:** description, category, language, release date, optional
+  external links, and a **Copy project link** action. If clipboard access fails,
+  the page offers a selectable URL for manual copying.
+- **Appearance:** responsive layouts, automatic light/dark colors following the
+  system preference, category badges, and monochrome SVG project icons.
+- **Accessibility support:** skip-to-content control, visible keyboard focus,
+  keyboard-operated filter dropdowns, inert collapsed filter content, status
+  announcements, and reduced-motion preferences for typing and autoplay.
 
-- **Client-side routing** (`HashRouter`) — `#/`, `#/skills`, `#/projects`, `#/project/:id`.
-  Hash routing avoids the 404-fallback dance that GitHub Pages needs for real paths.
-- **Adaptive theme** driven by `prefers-color-scheme` and `color-scheme: light dark`,
-  so native form controls follow along.
-- **Project of the Day** — one project highlighted with a gold accent, picked
-  deterministically from the day index so every visitor sees the same one, and it
-  rotates once every 24h with no server involved.
-- **Featured carousel** with autoplay, pause-on-interaction, arrow buttons, clickable
-  dot indicators and touch swipe. The track shifts by a percentage of its own width, which survives
-  resize, zoom and late font loading.
-- **Search, filter and sort** on the projects page — live text search, plus accessible custom
-  dropdowns for label / language / year filters and four sort modes. Full keyboard navigation,
-  outside-click dismissal, and URL query string state (`?q=&tag=&lang=&year=&sort=`), so a
-  filtered view is shareable and survives navigation.
-- **Scroll restoration** — opening a project detail and going back returns you to
-  where you were in the grid.
-- **Accessibility** — skip link, stretched links that keep their accessible name and
-  keyboard focus, collapsed nav links removed from the tab order, and all motion
-  suppressed under `prefers-reduced-motion`.
+Routes use `HashRouter` so direct links work on GitHub Pages without a server
+fallback:
 
-## Tech stack
+| Page | Route |
+| --- | --- |
+| Home | `#/` |
+| Skills | `#/skills` |
+| Projects | `#/projects` |
+| Project detail | `#/project/:id` |
 
-| Layer | Choice |
-| :--- | :--- |
-| Framework | React 19 (function components only) |
-| Build | Vite 7 |
-| Routing | React Router 7, `HashRouter` |
-| Styling | Vanilla CSS3 — CSS variables, Flexbox/Grid |
-| Icons | Inline SVG, hand-rolled (`components/layout/Icon.jsx`) |
-| Data | Local JSON imported at build time |
-| Hosting | GitHub Pages via GitHub Actions |
+Search and filter state is stored inside the hash route's query string, for
+example `#/projects?tag=Personal&lang=JavaScript&sort=newest`. Opening a project
+from the list preserves that route for the return link, with scroll restoration.
+Unknown project IDs redirect to the catalogue; other unknown routes show a 404 page.
 
-## Running locally
+## Technology
 
-Requires Node 20+ (CI builds on 22).
+| Area | Implementation |
+| --- | --- |
+| UI | React 19 |
+| Routing | React Router 7 |
+| Development and build | Vite 7 with the React plugin |
+| Styling | Plain CSS, custom properties, Flexbox, and Grid |
+| Content | Local JSON files |
+| Icons | Local Phosphor Fill SVGs and inline interface SVGs |
+| Hosting | GitHub Pages through GitHub Actions |
+
+## Local development
+
+Use **Node.js 22.12+** and npm. The current Vite toolchain also supports Node
+20.19+, but the deployment workflow uses Node 22.
 
 ```bash
-npm install
-npm run dev      # Vite dev server with HMR
-npm run build    # production bundle → dist/
-npm run preview  # serve the built bundle locally
+git clone https://github.com/LucaCavallotto/lucacavallotto.github.io.git
+cd lucacavallotto.github.io
+npm ci
+npm run dev
 ```
 
-`base` stays `/` in `vite.config.js` — this is a user-page repo served from the
-domain root, not a project subdirectory.
+Open the local URL printed by Vite. Run the development server rather than opening
+`index.html` directly; the source uses JSX and module imports processed by Vite.
 
-## Adding a project
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install the versions recorded in `package-lock.json` |
+| `npm run dev` | Start the development server with hot reloading |
+| `npm run build` | Generate the production site in `dist/` |
+| `npm run preview` | Serve an existing production build locally |
 
-Content lives in `src/data/projects.json`; nothing else needs to change. Append an
-object to the array:
+To inspect the production build, run `npm run build` followed by `npm run preview`.
+`dist/` is generated output; make changes in the source files.
+
+## Updating content
+
+| Content | Source |
+| --- | --- |
+| Project catalogue and links | `src/data/projects.json` |
+| Skills, education, experience, languages, interests | `src/data/skills.json` |
+| Animated profile phrases | `src/data/phrases.json` |
+| Home introduction | `src/pages/Home.jsx` |
+| Social links and navigation | `src/lib/constants.js` |
+| SEO and social preview metadata | `index.html` |
+| Browser title template | `src/hooks/useDocumentTitle.js` |
+
+### Add or edit a project
+
+Add an entry to `src/data/projects.json`, using this structure:
 
 ```json
 {
-  "icon": "🏎️",
-  "title": "RaceTechAssistant",
+  "id": "example-project",
+  "title": "Example Project",
+  "type": "app",
+  "icon": "gear",
   "tag": "Personal",
   "language": "JavaScript",
-  "release_date": "2025-09-08",
-  "id": "racetechassistant",
-  "description_short": "Simple fuel and setup strategy tools for sim racing",
-  "description_long": "Longer copy shown on the project detail page.",
+  "release_date": "2026-01-15",
+  "description_short": "A short summary for the project card.",
+  "description_long": "A fuller description for the project detail page.",
   "links": [
-    { "text": "View on GitHub", "url": "https://github.com/..." },
-    { "text": "Try it Live", "url": "https://..." }
+    {
+      "text": "View on GitHub",
+      "url": "https://github.com/LucaCavallotto/example-project"
+    },
+    {
+      "type": "live",
+      "url": "https://lucacavallotto.github.io/example-project/"
+    }
   ]
 }
 ```
 
-Notes:
+- Keep `id` unique and stable: it forms the public detail URL. Renaming a title
+  does not require changing its ID or breaking previously shared links.
+- Use `YYYY-MM-DD` for `release_date`; the UI displays `DD/MM/YYYY`.
+- Use `type: "website"` for **Open Website**. Live links on other project types
+  display **Open App**. A live link is identified by `type: "live"` on that link.
+- Other links display their `text`. **View on GitHub** uses the secondary link
+  style; link styles are defined in `src/lib/projects.js`.
+- Set `links: []` when there are no public destinations. The detail page still
+  includes Copy project link, using the portfolio's public domain.
+- Category colors are defined for `Personal` (green), `High School` (yellow),
+  `BSc` (red), and `MSc` (blue), with separate light/dark palettes. New categories
+  use a neutral badge until a color is added in `src/styles/home.css`.
+- Filter options and counts are derived from the catalogue automatically.
 
-- `id` must be unique — it's the `#/project/:id` route segment.
-- `release_date` is stored as `YYYY-MM-DD` and rendered as `DD/MM/YYYY`.
-- `icon` is optional; projects without one fall back to 📁.
-- `tag`, `language` and the release year automatically become filter options.
-- Link styling is chosen from the link `text`, so `"View on GitHub"` and
-  `"Try it Live"` get their intended variants (see `linkVariant` in `lib/projects.js`).
+### Project icons
 
-Technical skills, education, experience, languages and interests live in
-`src/data/skills.json`; the hero's rotating
-lines are in `src/data/phrases.json`.
+Use an icon name rather than an emoji. Available names are `folder`, `gear`,
+`person-simple-run`, `brain`, `crown`, `newspaper`, `drop`, and `wallet`.
+Missing or unrecognized names fall back to `folder`.
 
-## Project structure
+Assets are stored in `src/assets/icons/phosphor/` and registered in
+`src/components/project/ProjectIcon.jsx`. CSS masks inherit the surrounding text
+color, including the dark theme. Vite bundles these local assets; small SVGs may
+be inlined into the build. There are no external icon requests at runtime.
+
+To add an icon, save the official Phosphor Fill SVG in that directory and register
+its import in `ProjectIcon.jsx`. Keep the upstream license with the assets.
+
+## Source structure
 
 ```text
-├── .github/workflows/deploy.yml   # Build + publish to Pages on push to main
-├── index.html                     # Vite entry shell (meta, favicons, #root)
-├── public/                        # Copied verbatim: favicons
-└── src/
-    ├── main.jsx                   # Mount, global CSS, legacy-hash rewrite
-    ├── App.jsx                    # Skip link, navbar, footer + routes
-    ├── pages/                     # Home · Skills · Projects · ProjectDetail · NotFound
-    ├── components/
-    │   ├── layout/                # Navbar · Footer · SocialLinks · Reveal · Icon
-    │   ├── project/               # ProjectCard · ProjectLinks · ProjectCarousel · ProjectFilters · CustomSelect
-    │   └── skills/                # TechnicalSkillsCard · TimelineCard · ListCard · RichText
-    ├── hooks/                     # carousel · typing · swipe · media query · scroll · title
-    ├── lib/                       # constants.js · projects.js (POTD, filter/sort/group)
-    ├── data/                      # projects.json · phrases.json · skills.json
-    └── styles/                    # base · utilities · layout · components · home · pages
+.github/workflows/deploy.yml   Build and deploy to GitHub Pages
+index.html                    HTML shell, metadata, favicons
+public/                       Static favicons copied into the build
+src/
+  main.jsx                    React mount, styles, legacy URL normalization
+  App.jsx                     Shared layout and routes
+  assets/icons/phosphor/      Project SVGs, provenance, MIT license
+  components/
+    layout/                   Navigation, footer, social links, interface icons
+    project/                  Cards, filters, carousel, icons, links, clipboard action
+    skills/                   Skill lists and education/experience timelines
+  data/                       Project, skill, and profile phrase JSON
+  hooks/                      Carousel, typing, swipe, media, scroll, page titles
+  lib/                        Constants and project filtering/selection helpers
+  pages/                      Home, Skills, Projects, ProjectDetail, NotFound
+  styles/                     Shared and page-specific CSS
 ```
+
+## Verification
+
+There is currently no automated test suite or lint script. Before committing:
+
+```bash
+npm run build
+git diff --check
+```
+
+Also check the affected behavior in the browser:
+
+- Narrow mobile and desktop layouts, light/dark themes, and long project titles.
+- Keyboard navigation, collapsed filters, dropdown selection, and focus visibility.
+- Search, combined filters, sorting, empty results, counts, and returning from details.
+- Carousel controls and reduced-motion behavior.
+- Project detail URLs, external destinations, and clipboard success/failure behavior.
+
+A successful build checks bundling; it does not replace these interaction checks.
 
 ## Deployment
 
-Every push to `main` triggers `.github/workflows/deploy.yml`, which builds with
-`npm ci && npm run build` and publishes `dist/` using the official GitHub Pages
-actions. Deployments are serialised (`concurrency: pages`, no cancel-in-progress),
-so the most recent push always ends up live. The workflow can also be run manually
-from the Actions tab.
+The repository is a GitHub user site served from the domain root, so Vite's
+`base` is `/`. Configure GitHub Pages to use **GitHub Actions**.
 
-## License
+A push to `main` triggers `.github/workflows/deploy.yml`. It installs dependencies
+with `npm ci`, builds on Node 22, uploads `dist/`, and deploys with the official
+GitHub Pages actions. The workflow also supports manual runs. Deployments use
+`concurrency: pages` with `cancel-in-progress: false`.
 
-Code is free to read and learn from. Content — text, project descriptions and
-imagery — is personal and not licensed for reuse.
+Creating a local commit does not deploy the site. Publishing requires pushing
+to `main` or running the workflow manually.
+
+## Credits and usage
+
+Project icons are from [Phosphor Icons](https://github.com/phosphor-icons/core),
+used under the [included MIT license](src/assets/icons/phosphor/LICENSE).
+
+Portfolio code is available to read and learn from. Personal text, project
+descriptions, and imagery are not licensed for reuse. The Phosphor MIT license
+applies to those icon assets, not to the repository as a whole.
