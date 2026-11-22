@@ -20,7 +20,7 @@
     ],
     "id": "raceng",
     "description_short": "Simple fuel and setup strategy tools for sim racing",
-    "description_long": "A strategic sim racing assistant designed to calculate optimal fuel loads and tyre cold pressure adjustments. Features a "
+    "description_long": "A sim racing assistant for planning race fuel loads and calculating cold tyre pressure adjustments. It brings fuel strategy and setup calculations together to help drivers prepare for their next session."
   },
   {
     "icon": "person-simple-run",
