@@ -134,8 +134,9 @@
 }
 
 .carousel-project-card {
+  --project-card-border: color-mix(in srgb, var(--text) 12%, transparent);
   background: var(--bg);
-  border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+  border: 1px solid var(--project-card-border);
   border-radius: 16px;
   padding: 1.6rem 1.8rem;
   min-height: 240px;
@@ -145,11 +146,17 @@
   flex-direction: column;
   gap: 0.8rem;
   position: relative;
-  transition: transform 0.25s ease;
+  box-shadow: inset 0 0 0 0 var(--project-card-border);
+  transition: transform 0.25s ease, box-shadow 0.12s ease;
 }
 
-.carousel-project-card:hover {
-  transform: translateY(-4px);
+/* Thicken inward without changing card dimensions or shifting content.
+   Delay entry so passing over cards does not trigger distracting feedback. */
+@media (hover: hover) and (pointer: fine) {
+  .carousel-project-card:hover {
+    box-shadow: inset 0 0 0 1px var(--project-card-border);
+    transition-delay: 0s, 0.18s;
+  }
 }
 
 .carousel-project-card:has(.card-link-overlay:active),
@@ -371,7 +378,7 @@
 }
 
 .potd-card {
-  border: 1px solid #d4af37 !important;
+  --project-card-border: #d4af37;
 }
 
 .potd-card::before {
