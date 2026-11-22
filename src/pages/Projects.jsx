@@ -47,6 +47,10 @@ export default function Projects() {
     (key) => filters[key] !== DEFAULTS[key]
   );
 
+  const hasResultFilters = Boolean(
+    filters.query.trim() || filters.tag || filters.language || filters.year
+  );
+
   const renderCard = (project, headingLevel) => (
     <Reveal key={project.id}>
       <ProjectCard
@@ -75,7 +79,6 @@ export default function Projects() {
         onChange={updateFilters}
         onClear={() => setSearchParams(new URLSearchParams(), { replace: true })}
         hasActiveFilters={hasActiveFilters}
-        resultCount={visible.length}
       />
 
       {visible.length === 0 ? (
@@ -94,6 +97,11 @@ export default function Projects() {
       ) : (
         <div className="grid grid-projects">{visible.map((project) => renderCard(project, 2))}</div>
       )}
+
+      <p className="projects-result-count" role="status" aria-atomic="true">
+        Showing {visible.length}{hasResultFilters ? ` of ${projects.length}` : ''}{' '}
+        {(hasResultFilters ? projects.length : visible.length) === 1 ? 'project' : 'projects'}
+      </p>
     </section>
   );
 }

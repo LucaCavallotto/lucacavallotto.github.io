@@ -10,7 +10,7 @@ import { SORT_OPTIONS } from '../../lib/constants.js';
  * select also got a real <label> — previously they only had aria-label, and
  * the search input had no accessible name at all.
  *
- * @param {{ filters: object, options: object, onChange: (patch: object) => void, onClear: () => void, hasActiveFilters: boolean, resultCount: number }} props
+ * @param {{ filters: object, options: object, onChange: (patch: object) => void, onClear: () => void, hasActiveFilters: boolean }} props
  */
 export default function ProjectFilters({
   filters,
@@ -18,7 +18,6 @@ export default function ProjectFilters({
   onChange,
   onClear,
   hasActiveFilters,
-  resultCount,
 }) {
   const [open, setOpen] = useState(hasActiveFilters);
   const panelId = useId();
@@ -149,10 +148,6 @@ export default function ProjectFilters({
         </div>
       </div>
 
-      {/* Announces how the list changed after a filter or search edit. */}
-      <p className="visually-hidden" role="status">
-        {resultCount} {resultCount === 1 ? 'project' : 'projects'} found
-      </p>
     </div>
   );
 }

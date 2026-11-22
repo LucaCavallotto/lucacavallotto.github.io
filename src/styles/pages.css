@@ -15,6 +15,14 @@
 }
 
 /* ===== Projects Toolbar ===== */
+.projects-result-count {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .search-input-wrapper {
   position: relative;
   display: flex;
