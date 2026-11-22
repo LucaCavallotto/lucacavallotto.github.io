@@ -181,15 +181,67 @@
 }
 
 .carousel-card-tag {
+  --tag-text: var(--muted);
+  --tag-bg: var(--pill);
   position: absolute;
   top: 1rem;
   right: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 1px;
-  color: var(--muted);
+  line-height: 1;
+  text-align: center;
+  color: var(--tag-text);
+  background: var(--tag-bg);
   white-space: nowrap;
-  z-index: 10;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.carousel-card-tag[data-category="Personal"] {
+  --tag-text: #25643b;
+  --tag-bg: #e5f3e9;
+}
+
+.carousel-card-tag[data-category="High School"] {
+  --tag-text: #795500;
+  --tag-bg: #fff2c9;
+}
+
+.carousel-card-tag[data-category="BSc"] {
+  --tag-text: #9b3434;
+  --tag-bg: #fbe7e7;
+}
+
+.carousel-card-tag[data-category="MSc"] {
+  --tag-text: #285d9b;
+  --tag-bg: #e6effb;
+}
+
+@media (prefers-color-scheme: dark) {
+  .carousel-card-tag[data-category="Personal"] {
+    --tag-text: #9ed9af;
+    --tag-bg: #1b3324;
+  }
+
+  .carousel-card-tag[data-category="High School"] {
+    --tag-text: #ebce7b;
+    --tag-bg: #382f18;
+  }
+
+  .carousel-card-tag[data-category="BSc"] {
+    --tag-text: #efa6a6;
+    --tag-bg: #3c2225;
+  }
+
+  .carousel-card-tag[data-category="MSc"] {
+    --tag-text: #a5c7f0;
+    --tag-bg: #1c2d43;
+  }
 }
 
 .carousel-card-desc {
