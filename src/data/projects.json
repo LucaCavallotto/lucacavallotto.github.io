@@ -2,6 +2,7 @@
   {
     "icon": "gear",
     "title": "raceng",
+    "type": "app",
     "tag": "Personal",
     "language": "JavaScript",
     "release_date": "2025-09-08",
@@ -12,7 +13,7 @@
         "class": "me-3"
       },
       {
-        "text": "Open App",
+        "type": "live",
         "url": "https://lucacavallotto.github.io/raceng/",
         "class": ""
       }
@@ -24,6 +25,7 @@
   {
     "icon": "person-simple-run",
     "title": "Maratona",
+    "type": "app",
     "tag": "Personal",
     "language": "JavaScript",
     "release_date": "2025-09-30",
@@ -34,7 +36,7 @@
         "class": "me-3"
       },
       {
-        "text": "Open App",
+        "type": "live",
         "url": "https://lucacavallotto.github.io/maratona/",
         "class": ""
       }
@@ -46,6 +48,7 @@
   {
     "icon": "brain",
     "title": "Active Recall Hub",
+    "type": "app",
     "tag": "Personal",
     "language": "JavaScript",
     "release_date": "2025-10-11",
@@ -56,7 +59,7 @@
         "class": "me-3"
       },
       {
-        "text": "Open App",
+        "type": "live",
         "url": "https://lucacavallotto.github.io/active-recall-hub/",
         "class": ""
       }
@@ -68,6 +71,7 @@
   {
     "icon": "crown",
     "title": "TripleCrown",
+    "type": "website",
     "tag": "Personal",
     "language": "JavaScript",
     "release_date": "2026-03-24",
@@ -78,7 +82,7 @@
         "class": "me-3"
       },
       {
-        "text": "Open App",
+        "type": "live",
         "url": "https://lucacavallotto.github.io/TripleCrown/",
         "class": ""
       }
@@ -106,6 +110,7 @@
   {
     "icon": "wallet",
     "title": "cream",
+    "type": "app",
     "tag": "Personal",
     "language": "JavaScript",
     "release_date": "2026-04-27",
@@ -116,7 +121,7 @@
         "class": "me-3"
       },
       {
-        "text": "Open App",
+        "type": "live",
         "url": "https://lucacavallotto.github.io/cream/",
         "class": ""
       }

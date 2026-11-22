@@ -46,6 +46,7 @@ export default function ProjectCard({ project, isProjectOfTheDay = false, headin
 
       <ProjectLinks
         links={project.links}
+        projectType={project.type}
         projectTitle={project.title}
         className="carousel-card-links"
       />

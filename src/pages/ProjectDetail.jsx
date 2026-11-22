@@ -66,6 +66,7 @@ export default function ProjectDetail() {
 
       <ProjectLinks
         links={project.links}
+        projectType={project.type}
         projectTitle={project.title}
         className="project-detail-links"
       />
