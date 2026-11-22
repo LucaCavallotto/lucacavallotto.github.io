@@ -3,7 +3,7 @@ import { DEFAULT_PROJECT_ICON, FEATURED_PROJECT_COUNT } from './constants.js';
 /** Number of ms in a day — the granularity at which POTD/featured rotate. */
 const DAY_MS = 86_400_000;
 
-/** @returns {string} the project's emoji, or the shared fallback. */
+/** @returns {string} the project's icon name, or the shared fallback. */
 export function projectIcon(project) {
   return project.icon && project.icon.trim() ? project.icon : DEFAULT_PROJECT_ICON;
 }

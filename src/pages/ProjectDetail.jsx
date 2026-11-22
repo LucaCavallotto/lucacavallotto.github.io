@@ -4,7 +4,8 @@ import Reveal from '../components/layout/Reveal.jsx';
 import ProjectLinks from '../components/project/ProjectLinks.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import projects from '../data/projects.json';
-import { formatReleaseDate, projectIcon } from '../lib/projects.js';
+import ProjectIcon from '../components/project/ProjectIcon.jsx';
+import { formatReleaseDate } from '../lib/projects.js';
 
 /** Label for the back button, based on where the visitor came from. */
 function backLabel(path) {
@@ -42,7 +43,7 @@ export default function ProjectDetail() {
       <header className="project-detail-header">
         <div className="project-detail-title-row">
           <div className="project-detail-icon" aria-hidden="true">
-            {projectIcon(project)}
+            <ProjectIcon project={project} />
           </div>
           <h1 className="project-detail-title">{project.title}</h1>
         </div>

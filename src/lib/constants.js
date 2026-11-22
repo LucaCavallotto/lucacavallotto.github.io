@@ -1,5 +1,5 @@
-/** Fallback icon for projects without a custom emoji. */
-export const DEFAULT_PROJECT_ICON = '📁';
+/** Fallback icon for projects without a custom icon. */
+export const DEFAULT_PROJECT_ICON = 'folder';
 
 /** Primary navigation, previously injected imperatively by navbar.js. */
 export const NAV_ITEMS = [

@@ -1,6 +1,6 @@
 [
   {
-    "icon": "⚙️",
+    "icon": "gear",
     "title": "RaceNG",
     "tag": "Personal",
     "language": "JavaScript",
@@ -22,7 +22,7 @@
     "description_long": "A strategic sim racing assistant designed to calculate optimal fuel loads and tyre cold pressure adjustments. Features a "
   },
   {
-    "icon": "🏃",
+    "icon": "person-simple-run",
     "title": "Maratona",
     "tag": "Personal",
     "language": "JavaScript",
@@ -44,7 +44,7 @@
     "description_long": "A high-precision running companion and calculator designed for runners. Features dedicated pace, time, and distance solvers, quick Distance-Time-Pace (DTP) smart formulas, speed metric conversions, split calculations, and personalized 7-zone training pace profiles based on 10K benchmarks."
   },
   {
-    "icon": "🧠",
+    "icon": "brain",
     "title": "Active Recall Hub",
     "tag": "Personal",
     "language": "JavaScript",
@@ -66,7 +66,7 @@
     "description_long": "A dynamic and interactive multi-quiz web application for active recall learning. It hosts multiple quizzes across diverse topics and categories within a single platform, featuring customizable question sets, stopwatch and timer modes, instant vs. final correction feedback, a desktop quiz grill navigation sidebar, keyboard shortcuts, and detailed post-quiz answer reviews."
   },
   {
-    "icon": "🏎️",
+    "icon": "crown",
     "title": "TripleCrown",
     "tag": "Personal",
     "language": "JavaScript",
@@ -104,7 +104,7 @@
     "description_long": "A collection of AI prompts for coding, note-taking and architectural tasks."
   },
   {
-    "icon": "💰",
+    "icon": "wallet",
     "title": "Expense Tracker",
     "tag": "Personal",
     "language": "JavaScript",
@@ -143,6 +143,7 @@
   },
   {
     "title": "MotorONE News",
+    "icon": "newspaper",
     "tag": "High School",
     "language": "PHP",
     "release_date": "2022-07-01",
@@ -287,6 +288,7 @@
   },
   {
     "title": "Oil-App",
+    "icon": "drop",
     "tag": "Personal",
     "language": "Flutter",
     "release_date": "2020-12-06",

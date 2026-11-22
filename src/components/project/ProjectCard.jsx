@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { projectIcon } from '../../lib/projects.js';
+import ProjectIcon from './ProjectIcon.jsx';
 import ProjectLinks from './ProjectLinks.jsx';
 
 /**
@@ -26,7 +26,7 @@ export default function ProjectCard({ project, isProjectOfTheDay = false, headin
       <div className="carousel-card-header">
         <div className="card-icon-wrap">
           <div className="card-icon" aria-hidden="true">
-            {projectIcon(project)}
+            <ProjectIcon project={project} />
           </div>
         </div>
         <Heading className="carousel-card-title">
