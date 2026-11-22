@@ -51,6 +51,7 @@ export default function Skills() {
           <ListCard
             id="interests-title"
             title="Interests"
+            emphasizeNames={false}
             items={skills.interests.map((i) => ({ name: i.name, note: i.details }))}
             parenthesiseNote
           />
