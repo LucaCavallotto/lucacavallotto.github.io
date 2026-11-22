@@ -433,8 +433,10 @@
   --project-card-border: #d4af37;
 }
 
-.potd-card::before {
-  content: "👑 Project of the Day";
+.potd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   position: absolute;
   top: -10px;
   left: 1.6rem;
@@ -455,7 +457,7 @@
     padding: 1.4rem 1.2rem;
   }
 
-  .potd-card::before {
+  .potd-badge {
     left: 1.4rem;
   }
 

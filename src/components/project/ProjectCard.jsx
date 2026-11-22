@@ -19,6 +19,12 @@ export default function ProjectCard({ project, isProjectOfTheDay = false, headin
 
   return (
     <article className={`carousel-project-card ${isProjectOfTheDay ? 'potd-card' : ''}`.trim()}>
+      {isProjectOfTheDay ? (
+        <span className="potd-badge" aria-hidden="true">
+          <ProjectIcon project={{ icon: 'crown' }} />
+          Project of the Day
+        </span>
+      ) : null}
       {project.tag ? (
         <span className="carousel-card-tag" data-category={project.tag}>{project.tag}</span>
       ) : null}
