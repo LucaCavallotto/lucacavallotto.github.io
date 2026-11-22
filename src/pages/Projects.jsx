@@ -69,7 +69,7 @@ export default function Projects() {
           Projects
         </h1>
         <p className="subtitle" style={{ maxWidth: '600px', margin: '0 auto' }}>
-          Explore my personal projects on GitHub.
+          Explore my personal, high school, and university projects.
         </p>
       </header>
 

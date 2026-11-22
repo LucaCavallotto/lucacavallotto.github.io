@@ -32,7 +32,7 @@ export default function Home() {
                 decorative, so the accessible summary lives in the meta description. */}
             <span aria-hidden="true">{typedText}</span>
             <span className="visually-hidden">
-              MSc student in Artificial Intelligence and Data Analytics
+              MSc student in Computer Engineering, specializing in Artificial Intelligence and Data Analytics
             </span>
           </p>
 
@@ -49,8 +49,9 @@ export default function Home() {
             Personal Description
           </h2>
           <p className="home-section-body">
-            <strong>MSc Student</strong> in <strong>Artificial Intelligence</strong> and{' '}
-            <strong>Data Analytics</strong> at <strong>Politecnico di Torino</strong>, with a{' '}
+            <strong>MSc Student in Computer Engineering</strong> at{' '}
+            <strong>Politecnico di Torino</strong>, specializing in{' '}
+            <strong>Artificial Intelligence and Data Analytics</strong>, with a{' '}
             <strong>Bachelor&rsquo;s Degree</strong> in <strong>Computer Science</strong> (101/110)
             from the University of Turin. My roots in the field stem from a technical diploma at
             ITIS G.B. Pininfarina, which allowed me to build a solid technical foundation in the

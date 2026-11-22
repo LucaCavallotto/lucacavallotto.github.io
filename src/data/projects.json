@@ -1,19 +1,19 @@
 [
   {
     "icon": "gear",
-    "title": "RaceNG",
+    "title": "raceng",
     "tag": "Personal",
     "language": "JavaScript",
     "release_date": "2025-09-08",
     "links": [
       {
         "text": "View on GitHub",
-        "url": "https://github.com/LucaCavallotto/RaceNG",
+        "url": "https://github.com/LucaCavallotto/raceng",
         "class": "me-3"
       },
       {
         "text": "Open App",
-        "url": "https://lucacavallotto.github.io/RaceNG/",
+        "url": "https://lucacavallotto.github.io/raceng/",
         "class": ""
       }
     ],
@@ -105,19 +105,19 @@
   },
   {
     "icon": "wallet",
-    "title": "Expense Tracker",
+    "title": "cream",
     "tag": "Personal",
     "language": "JavaScript",
     "release_date": "2026-04-27",
     "links": [
       {
         "text": "View on GitHub",
-        "url": "https://github.com/LucaCavallotto/expense-tracker",
+        "url": "https://github.com/LucaCavallotto/cream",
         "class": "me-3"
       },
       {
         "text": "Open App",
-        "url": "https://lucacavallotto.github.io/expense-tracker/",
+        "url": "https://lucacavallotto.github.io/cream/",
         "class": ""
       }
     ],
