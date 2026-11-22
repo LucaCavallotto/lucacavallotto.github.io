@@ -13,6 +13,12 @@ const STROKE_PROPS = {
 };
 
 const PATHS = {
+  copy: (
+    <g {...STROKE_PROPS}>
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </g>
+  ),
   'arrow-left': <path d="M19 12H5m7 7-7-7 7-7" {...STROKE_PROPS} />,
   'arrow-right': <path d="M5 12h14m-7-7 7 7-7 7" {...STROKE_PROPS} />,
   pause: <path d="M9 5v14M15 5v14" {...STROKE_PROPS} />,

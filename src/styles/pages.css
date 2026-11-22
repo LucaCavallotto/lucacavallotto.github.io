@@ -573,9 +573,52 @@ a.glass-btn {
   padding: 0.5rem 1.25rem;
 }
 
-.project-detail-links .carousel-link-ghost {
+.project-detail-links .carousel-link-ghost,
+.project-detail-copy .carousel-link-ghost {
   font-size: 0.95rem;
   padding: 0.5rem 0;
+}
+
+.project-detail-copy {
+  margin-top: 1.5rem;
+}
+
+.project-copy-link {
+  gap: 0.4rem;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.project-copy-label {
+  display: grid;
+}
+
+.project-copy-label > span {
+  grid-area: 1 / 1;
+}
+
+.project-copy-placeholder {
+  visibility: hidden;
+}
+
+.project-copy-text {
+  text-align: left;
+}
+
+.project-copy-error {
+  flex-basis: 100%;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.project-copy-error input {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
 }
 
 

@@ -2,6 +2,7 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import Icon from '../components/layout/Icon.jsx';
 import Reveal from '../components/layout/Reveal.jsx';
 import ProjectLinks from '../components/project/ProjectLinks.jsx';
+import CopyProjectLink from '../components/project/CopyProjectLink.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import projects from '../data/projects.json';
 import ProjectIcon from '../components/project/ProjectIcon.jsx';
@@ -70,6 +71,10 @@ export default function ProjectDetail() {
         projectTitle={project.title}
         className="project-detail-links"
       />
+
+      <div className="project-detail-copy">
+        <CopyProjectLink key={project.id} projectId={project.id} />
+      </div>
     </Reveal>
   );
 }
