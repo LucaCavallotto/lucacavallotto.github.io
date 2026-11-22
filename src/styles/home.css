@@ -22,6 +22,8 @@
   /* prevents layout shift */
   overflow: hidden;
   white-space: nowrap;
+  width: 100%;
+  line-height: 1.5;
 }
 
 /* ===== Home: Hero section ===== */
@@ -39,6 +41,8 @@
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
 }
 
 /* ===== Home: Shared section layout ===== */
@@ -453,8 +457,19 @@
 
 
 @media (max-width: 640px) {
+  .subtitle-typing {
+    /* Reserve two lines throughout the typing cycle, including reduced motion. */
+    height: 3em;
+    white-space: normal;
+  }
+
   .carousel-project-card {
     padding: 1.4rem 1.2rem;
+  }
+
+  .carousel-project-card:has(.carousel-card-tag) .carousel-card-header {
+    /* Keep the badge in its corner and start the title below its footprint. */
+    padding-top: 1.25rem;
   }
 
   .potd-badge {
