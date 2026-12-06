@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Reveal from '../components/layout/Reveal.jsx';
 import SocialLinks from '../components/layout/SocialLinks.jsx';
@@ -13,7 +13,8 @@ import { getFeaturedProjects, getProjectOfTheDay } from '../lib/projects.js';
 export default function Home() {
   useDocumentTitle('Home');
 
-  const typedText = useTypingEffect(phrases);
+  const hero = useRef(null);
+  useTypingEffect(hero, phrases);
 
   // Both rotate once a day from the same seed, so they never collide.
   const projectOfTheDay = useMemo(() => getProjectOfTheDay(projects), []);
@@ -21,24 +22,23 @@ export default function Home() {
 
   return (
     <div className="page-fade-in">
-      <section className="home-hero" aria-labelledby="hero-title">
+      <section ref={hero} className="home-hero" aria-labelledby="hero-title">
+        <div className="hero-cloud" aria-hidden="true" />
         <div className="home-hero-inner">
           <h1 className="main-title" id="hero-title">
             Luca Cavallotto
           </h1>
+          <SocialLinks className="hero-social" />
 
           <p className="subtitle-typing">
             {/* aria-live would re-announce on every keystroke; the phrases are
                 decorative, so the accessible summary lives in the meta description. */}
-            <span aria-hidden="true">{typedText}</span>
+            <span className="hero-typed" aria-hidden="true" />
             <span className="visually-hidden">
               MSc student in Computer Engineering, specializing in Artificial Intelligence and Data Analytics
             </span>
           </p>
 
-          <SocialLinks
-            style={{ justifyContent: 'center', marginTop: '1.5rem', gap: '1.5rem' }}
-          />
         </div>
       </section>
 
