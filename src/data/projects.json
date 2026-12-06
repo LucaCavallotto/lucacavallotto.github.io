@@ -47,7 +47,7 @@
   },
   {
     "icon": "brain",
-    "title": "Active Recall Hub",
+    "title": "Recall",
     "type": "app",
     "tag": "Personal",
     "language": "JavaScript",
@@ -55,18 +55,35 @@
     "links": [
       {
         "text": "View on GitHub",
-        "url": "https://github.com/LucaCavallotto/active-recall-hub",
+        "url": "https://github.com/LucaCavallotto/recall",
         "class": "me-3"
       },
       {
         "type": "live",
-        "url": "https://lucacavallotto.github.io/active-recall-hub/",
+        "url": "https://lucacavallotto.github.io/recall/",
         "class": ""
       }
     ],
     "id": "active-recall-hub",
-    "description_short": "The ultimate tool to test your knowledge and create custom quizzes with ease",
-    "description_long": "A dynamic and interactive multi-quiz web application for active recall learning. It hosts multiple quizzes across diverse topics and categories within a single platform, featuring customizable question sets, stopwatch and timer modes, instant vs. final correction feedback, a desktop quiz grid navigation sidebar, keyboard shortcuts, and detailed post-quiz answer reviews."
+    "description_short": "Practice quizzes by subject, mix questions across topics, or build your own quiz.",
+    "description_long": "Recall is a web app for active recall practice. Choose a quiz pack or use Shuffle to draw questions from different subjects. Practice at your own pace or against a timer, then review your answers with instant or end-of-quiz feedback. Quiz Workshop lets you create and edit question sets, and catalog quizzes can be shared by link."
+  },
+  {
+    "icon": "gear",
+    "title": "DockTide",
+    "type": "app",
+    "tag": "Personal",
+    "language": "Swift",
+    "release_date": "2026-11-24",
+    "links": [
+      {
+        "text": "View on GitHub",
+        "url": "https://github.com/LucaCavallotto/DockTide"
+      }
+    ],
+    "id": "docktide",
+    "description_short": "A macOS menu bar app that hides the Dock when a window needs the space.",
+    "description_long": "DockTide is an experimental Swift app for macOS 13 and later, designed for a single display with the Dock at the bottom. It hides the Dock when a window occupies that area and restores it when the space is free. Moving the pointer to the bottom edge reveals the Dock temporarily."
   },
   {
     "icon": "crown",
