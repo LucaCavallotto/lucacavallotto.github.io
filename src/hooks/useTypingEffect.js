@@ -1,12 +1,17 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { usePrefersReducedMotion } from './useMediaQuery.js';
 
-const fonts = ['system-ui, sans-serif', 'Georgia, serif', 'Menlo, Consolas, monospace', '"Avenir Next", "Century Gothic", sans-serif'];
+const titleFonts = ['system', 'script', 'mono', 'serif', 'condensed'];
 
 const cloudWeights = ['600', '400', '700', '500'];
+const introHold = 8000;
 
 function randomBetween(min, max) {
   return min + Math.random() * (max - min);
+}
+
+function characterDelay(speed) {
+  return (145 - 115 * speed) * randomBetween(0.85, 1.15);
 }
 
 function prepareWord(cloud, center, phrase, weight) {
@@ -71,9 +76,19 @@ function prepareWord(cloud, center, phrase, weight) {
   return null;
 }
 
+function* eraseText(typed) {
+  let text = typed.textContent;
+  while (text.length) {
+    text = text.slice(0, -1);
+    typed.textContent = text;
+    yield randomBetween(22, 65);
+  }
+}
+
 function* typeRoles(typed, cloud, center, phrases) {
   const remaining = [...phrases];
   typed.classList.add('typing');
+  yield* eraseText(typed);
   let first = true;
   while (remaining.length) {
     const short = first ? remaining.filter(phrase => phrase.length <= 14) : [];
@@ -83,11 +98,10 @@ function* typeRoles(typed, cloud, center, phrases) {
     const word = prepareWord(cloud, center, phrase, cloudWeights[remaining.length % cloudWeights.length]);
     if (!word) continue;
     const speed = Math.random();
-    const keyDelay = 145 - 115 * speed;
     const typoChance = 0.01 + 0.21 * speed ** 2;
     let prefix = '';
     for (const char of phrase) {
-      if (!first && /[a-z]/i.test(char) && Math.random() < typoChance) {
+      if (/[a-z]/i.test(char) && Math.random() < typoChance) {
         const alternatives = 'abcdefghijklmnopqrstuvwxyz'.replace(char.toLowerCase(), '');
         const wrong = alternatives[Math.floor(Math.random() * alternatives.length)];
         typed.textContent = prefix + (char === char.toUpperCase() ? wrong.toUpperCase() : wrong);
@@ -97,15 +111,11 @@ function* typeRoles(typed, cloud, center, phrases) {
       }
       prefix += char;
       typed.textContent = prefix;
-      yield keyDelay * randomBetween(0.85, 1.15);
+      yield characterDelay(speed);
     }
     yield randomBetween(500, 1100);
     if (!first && Math.random() < 0.18) {
-      while (prefix.length) {
-        prefix = prefix.slice(0, -1);
-        typed.textContent = prefix;
-        yield randomBetween(22, 65);
-      }
+      yield* eraseText(typed);
     } else {
       cloud.append(word);
       typed.textContent = '';
@@ -123,13 +133,20 @@ export function useTypingEffect(hero, phrases) {
     let timer;
     function applyDailyFont() {
       clearTimeout(timer);
+      if (import.meta.env.DEV) {
+        const previewFont = new URLSearchParams(window.location.search).get('font');
+        if (titleFonts.includes(previewFont)) {
+          title.dataset.titleFont = previewFont;
+          return;
+        }
+      }
       const now = new Date();
       const year = now.getFullYear();
       const month = now.getMonth();
       const day = now.getDate();
       // Count local calendar dates independently of daylight-saving changes.
       const dayIndex = Date.UTC(year, month, day) / 86400000;
-      title.style.fontFamily = fonts[dayIndex % fonts.length];
+      title.dataset.titleFont = titleFonts[dayIndex % titleFonts.length];
       const midnight = new Date(year, month, day + 1);
       timer = setTimeout(applyDailyFont, midnight - now);
     }
@@ -138,7 +155,7 @@ export function useTypingEffect(hero, phrases) {
     return () => {
       clearTimeout(timer);
       document.removeEventListener('visibilitychange', applyDailyFont);
-      title.style.removeProperty('font-family');
+      delete title.dataset.titleFont;
     };
   }, [hero]);
 
@@ -146,29 +163,53 @@ export function useTypingEffect(hero, phrases) {
     const center = hero.current.querySelector('.home-hero-inner');
     const cloud = hero.current.querySelector('.hero-cloud');
     const typed = center.querySelector('.hero-typed');
+    const intro = phrases[0];
     if (reducedMotion) {
-      typed.textContent = phrases[0];
+      typed.textContent = intro;
       return () => { typed.textContent = ''; };
     }
+    const introSpeed = Math.random();
+    let introTimer;
+    let introLength = 0;
+    let introEndsAt;
     let timer;
     let fade;
     let sequence = typeRoles(typed, cloud, center, phrases);
+    let sequenceStarted = false;
 
     function resumeAfterIdle() {
       clearTimeout(timer);
-      if (!sequence || window.scrollY !== 0 || document.hidden) return;
+      if (introEndsAt === undefined || !sequence || window.scrollY !== 0 || document.hidden) return;
       function tick() {
+        sequenceStarted = true;
         const step = sequence.next();
-        if (step.done) sequence = null;
-        else timer = setTimeout(tick, step.value);
+        if (step.done) {
+          sequence = null;
+          typed.textContent = intro;
+        } else {
+          timer = setTimeout(tick, step.value);
+        }
       }
-      timer = setTimeout(tick, typed.classList.contains('typing') ? 3500 : 2000);
+      const idleDelay = sequenceStarted ? 3500 : 2000;
+      timer = setTimeout(tick, Math.max(idleDelay, introEndsAt - performance.now()));
+    }
+
+    function typeIntro() {
+      introLength += 1;
+      typed.textContent = intro.slice(0, introLength);
+      if (introLength < intro.length) {
+        introTimer = setTimeout(typeIntro, characterDelay(introSpeed));
+        return;
+      }
+      introEndsAt = performance.now() + introHold;
+      resumeAfterIdle();
     }
 
     function reset() {
+      if (introEndsAt === undefined) return;
       clearTimeout(timer);
-      typed.textContent = '';
-      typed.classList.remove('typing');
+      typed.textContent = intro;
+      typed.classList.add('typing');
       if (cloud.childElementCount && !fade) {
         fade = cloud.animate([{ opacity: 1 }, { opacity: 0 }], {
           duration: 240, easing: 'ease-out', fill: 'forwards',
@@ -180,6 +221,7 @@ export function useTypingEffect(hero, phrases) {
         };
       }
       sequence = typeRoles(typed, cloud, center, phrases);
+      sequenceStarted = false;
       resumeAfterIdle();
     }
 
@@ -188,11 +230,13 @@ export function useTypingEffect(hero, phrases) {
     for (const event of activity) window.addEventListener(event, resumeAfterIdle, { passive: true });
     for (const event of resetEvents) window.addEventListener(event, reset, { passive: true });
     document.addEventListener('visibilitychange', resumeAfterIdle);
-    resumeAfterIdle();
+    typed.classList.add('typing');
+    typeIntro();
     return () => {
       for (const event of activity) window.removeEventListener(event, resumeAfterIdle);
       for (const event of resetEvents) window.removeEventListener(event, reset);
       document.removeEventListener('visibilitychange', resumeAfterIdle);
+      clearTimeout(introTimer);
       clearTimeout(timer);
       fade?.cancel();
       cloud.replaceChildren();

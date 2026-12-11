@@ -26,7 +26,7 @@ export default function Home() {
         <div className="hero-cloud" aria-hidden="true" />
         <div className="home-hero-inner">
           <h1 className="main-title" id="hero-title">
-            Luca Cavallotto
+            <span>Luca</span>{' '}<span>Cavallotto</span>
           </h1>
           <SocialLinks className="hero-social" />
 
