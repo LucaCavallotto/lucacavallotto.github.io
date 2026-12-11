@@ -1,7 +1,7 @@
 [
   {
     "icon": "gear",
-    "title": "raceng",
+    "title": "RaceNG",
     "type": "app",
     "tag": "Personal",
     "language": "JavaScript",
@@ -109,7 +109,7 @@
     "description_long": "An all-in-one motorsport dashboard providing real-time race weekend schedules, session timetables, and consolidated paddock news feeds across major motorsport championships."
   },
   {
-    "title": "Prompt-Library",
+    "title": "Prompt Library",
     "tag": "Personal",
     "language": "Markdown",
     "release_date": "2026-04-02",
@@ -213,7 +213,7 @@
     "description_long": "A concurrent atomic chain reaction simulator developed in C for the Operating Systems course. Features a multi-process architecture consisting of Master, Atom, Activator, Feeder, and probabilistic Inhibitor processes. Implements POSIX shared memory, semaphores, message queues, UNIX signals, and modular execve process management without busy waiting, complete with real-time energy statistics and safe IPC cleanup handlers."
   },
   {
-    "title": "Cibora Database",
+    "title": "Cibora",
     "tag": "BSc",
     "language": "SQL",
     "release_date": "2024-06-21",
@@ -245,7 +245,7 @@
     "description_long": "A dual-language algorithms and data structures laboratory developed in C and Java. Features generic sorting implementations (Merge Sort, Quick Sort) benchmarked over 20M records, a dynamic programming Edit Distance spell checker, a generic Heap-based Priority Queue, and a Sparse Graph library implementing Prim's Minimum Spanning Forest algorithm benchmarked on real Italian geographical datasets."
   },
   {
-    "title": "JavaFX Mail Client",
+    "title": "Mail Client",
     "tag": "BSc",
     "language": "Java",
     "release_date": "2025-01-28",
@@ -261,7 +261,7 @@
     "description_long": "A desktop mail system developed in Java for the Programming III course. Built on an asynchronous client-server architecture, it features a reactive JavaFX GUI with real-time inbox notifications, auto-reconnection resilience, and email operations (compose, reply, reply-all, forward) communicating over custom TCP sockets with object serialization and file-based server persistence."
   },
   {
-    "title": "Radio@UniTo Prototype",
+    "title": "Radio@UniTo",
     "tag": "BSc",
     "language": "Figma",
     "release_date": "2024-12-18",
@@ -277,7 +277,7 @@
     "description_long": "A Human-Computer Interaction project focused on user-centered design for Radio@UniTo, a university radio platform. Includes Nielsen heuristic usability evaluation on commercial radio sites, automated accessibility audits (WCAG), User Personas and Journey Mapping, structured Information Architecture, and a comprehensive high-fidelity interactive Figma prototype."
   },
   {
-    "title": "Movie Analytics Platform",
+    "title": "Movie Analytics",
     "tag": "BSc",
     "language": "JavaScript",
     "release_date": "2025-06-11",
@@ -309,7 +309,7 @@
     "description_long": "An enterprise software engineering project developed for the Software Architecture & Systems course. Applies Object-Oriented Analysis & Design (OOAD), GoF design patterns, UML class and sequence diagrams, and a Java domain implementation for Cat & Ring—a catering platform orchestrating event management, chef menu composition, multi-role shift scheduling, kitchen task delegation, and recipe lifecycle states."
   },
   {
-    "title": "Oil-App",
+    "title": "Oil App",
     "icon": "drop",
     "tag": "Personal",
     "language": "Flutter",
