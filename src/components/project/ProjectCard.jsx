@@ -25,10 +25,6 @@ export default function ProjectCard({ project, isProjectOfTheDay = false, headin
           Project of the Day
         </span>
       ) : null}
-      {project.tag ? (
-        <span className="carousel-card-tag" data-category={project.tag}>{project.tag}</span>
-      ) : null}
-
       <div className="carousel-card-header">
         <div className="card-icon-wrap">
           <div className="card-icon" aria-hidden="true">
@@ -46,6 +42,9 @@ export default function ProjectCard({ project, isProjectOfTheDay = false, headin
             {project.title}
           </Link>
         </Heading>
+        {project.tag ? (
+          <span className="carousel-card-tag" data-category={project.tag}>{project.tag}</span>
+        ) : null}
       </div>
 
       <p className="carousel-card-desc">{project.description_short}</p>

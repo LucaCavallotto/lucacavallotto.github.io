@@ -258,7 +258,8 @@
 }
 
 .carousel-card-header {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 0.9rem;
   flex-shrink: 0;
@@ -270,14 +271,16 @@
   letter-spacing: -0.02em;
   margin: 0;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .carousel-card-tag {
   --tag-text: var(--muted);
   --tag-bg: var(--pill);
-  position: absolute;
-  top: 1rem;
-  right: 1.2rem;
+  /* Keep the original corner inset while reserving space beside the title. */
+  grid-column: 3;
+  align-self: start;
+  margin: -0.6rem -0.6rem 0 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -563,19 +566,6 @@
     /* Reserve two lines throughout the typing cycle, including reduced motion. */
     height: 3.3em;
     white-space: normal;
-  }
-
-  .carousel-project-card {
-    padding: 1.4rem 1.2rem;
-  }
-
-  .carousel-project-card:has(.carousel-card-tag) .carousel-card-header {
-    /* Keep the badge in its corner and start the title below its footprint. */
-    padding-top: 1.25rem;
-  }
-
-  .potd-badge {
-    left: 1.4rem;
   }
 
   .home-section {
