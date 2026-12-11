@@ -1,11 +1,13 @@
 import { linkVariant } from '../../lib/projects.js';
 
 /**
- * The external links attached to a project (GitHub / live demo).
- * @param {{ links: any[], className?: string, projectTitle: string, projectType?: string }} props
+ * The external links attached to a project, followed by any additional actions.
+ * @param {{ links?: any[], className?: string, projectTitle: string, projectType?: string, children?: import('react').ReactNode }} props
  */
-export default function ProjectLinks({ links = [], className = '', projectTitle, projectType = 'app' }) {
-  if (!links.length) return null;
+export default function ProjectLinks({
+  links = [], className = '', projectTitle, projectType = 'app', children,
+}) {
+  if (!links.length && !children) return null;
 
   return (
     <div className={className}>
@@ -29,6 +31,7 @@ export default function ProjectLinks({ links = [], className = '', projectTitle,
           </a>
         );
       })}
+      {children}
     </div>
   );
 }

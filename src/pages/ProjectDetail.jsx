@@ -27,6 +27,7 @@ export default function ProjectDetail() {
   if (!project) return <Navigate to="/projects" replace />;
 
   const backTo = location.state?.from ?? '/projects';
+  const links = [...(project.links ?? [])].sort((a, b) => (b.type === 'live') - (a.type === 'live'));
 
   const meta = [
     ['Tag', project.tag],
@@ -66,15 +67,13 @@ export default function ProjectDetail() {
       </div>
 
       <ProjectLinks
-        links={project.links}
+        links={links}
         projectType={project.type}
         projectTitle={project.title}
-        className="project-detail-links"
-      />
-
-      <div className="project-detail-copy">
+        className="project-actions"
+      >
         <CopyProjectLink key={project.id} projectId={project.id} />
-      </div>
+      </ProjectLinks>
     </Reveal>
   );
 }

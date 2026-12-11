@@ -561,50 +561,42 @@ a.glass-btn {
   margin: 0;
 }
 
-.project-detail-links {
+.project-actions {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-start;
   gap: 1rem;
 }
 
-.project-detail-links .carousel-link-primary {
+.project-actions .carousel-link-primary {
   font-size: 0.95rem;
   padding: 0.5rem 1.25rem;
 }
 
-.project-detail-links .carousel-link-ghost,
-.project-detail-copy .carousel-link-ghost {
+.project-actions .carousel-link-ghost {
   font-size: 0.95rem;
   padding: 0.5rem 0;
 }
 
-.project-detail-copy {
-  margin-top: 1.5rem;
-}
-
-.project-copy-link {
-  gap: 0.4rem;
+.project-actions .project-copy-link {
+  display: inline-grid;
   border: 0;
   background: transparent;
   font-family: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
 .project-copy-label {
-  display: grid;
-}
-
-.project-copy-label > span {
   grid-area: 1 / 1;
+  transition-property: none;
 }
 
-.project-copy-placeholder {
-  visibility: hidden;
-}
-
-.project-copy-text {
-  text-align: left;
+.project-copy-label[aria-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .project-copy-error {
@@ -621,7 +613,24 @@ a.glass-btn {
   margin-top: 0.5rem;
 }
 
+@media (width < 640px) {
+  .project-actions {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
 
+  .project-actions > :is(a, button) {
+    min-height: 2.75rem;
+    line-height: 1.25;
+  }
+
+  .project-copy-error {
+    flex-basis: auto;
+    width: 100%;
+  }
+}
 
 @media (max-width: 640px) {
   .project-detail-meta {
