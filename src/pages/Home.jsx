@@ -21,7 +21,7 @@ export default function Home() {
   const featured = useMemo(() => getFeaturedProjects(projects), []);
 
   return (
-    <div className="page-fade-in">
+    <>
       <section ref={hero} className="home-hero" aria-labelledby="hero-title">
         <div className="hero-cloud" aria-hidden="true" />
         <div className="home-hero-inner">
@@ -98,6 +98,6 @@ export default function Home() {
           />
         </div>
       </Reveal>
-    </div>
+    </>
   );
 }

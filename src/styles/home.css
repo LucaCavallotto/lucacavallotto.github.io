@@ -1,10 +1,11 @@
 /* ===== Index / Hero content ===== */
+/* Keep the fallback for this visit if the title font misses the first paint. */
 @font-face {
   font-family: Borel;
   src: url('/fonts/borel-latin-400.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
   ascent-override: 99%;
   descent-override: 12%;
   line-gap-override: 0%;
@@ -15,7 +16,7 @@
   src: url('/fonts/barlow-condensed-latin-600.woff2') format('woff2');
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
 }
 
 .index-content {
