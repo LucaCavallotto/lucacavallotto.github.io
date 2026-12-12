@@ -556,7 +556,7 @@
 
 @media (max-width: 640px) {
   .main-title {
-    --title-size: 9vw;
+    --title-size: min(14vw, 5rem);
   }
 
   .main-title > span {
